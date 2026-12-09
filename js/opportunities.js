@@ -10,7 +10,7 @@ export function calculateLocationOpportunity(location, weather, astronomy, mode,
   const agg = buildPhotographyScoreData(base, openWeatherPoints);
   const scored = calculatePhotographyScore(agg, mode);
   const bestMoment = calculateBestPhotographyMoment({ hourly: base, openWeatherPoints, astronomy: astronomy.sunTimes ?? null, mode });
-  return { location, score:scored.score, category:scored.category, factors:scored.factors, positives:scored.positives, negatives:scored.negatives, bestMoment, astronomy, weather, openWeatherPoints };
+  return { location, score:scored.score, category:scored.category, factors:scored.factors, factorBreakdown:scored.factorBreakdown, openWeatherContribution:scored.openWeatherContribution, positives:scored.positives, negatives:scored.negatives, bestMoment, astronomy, weather, openWeatherPoints };
 }
 
 function maxOrNull(a){ const x=a.filter(Number.isFinite); return x.length?Math.max(...x):null; }

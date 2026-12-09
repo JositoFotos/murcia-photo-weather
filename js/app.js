@@ -191,6 +191,13 @@ function refreshDashboard(){
   renderOpenWeather(); renderBestMoment();
   $('positives').innerHTML=score.positives.map(x=>`<li>✓ ${x}</li>`).join('') || '<li>Sin factores positivos identificados.</li>';
   $('negatives').innerHTML=score.negatives.map(x=>`<li>⚠ ${x}</li>`).join('') || '<li>Sin factores negativos identificados.</li>';
+  const factorList=$('factor-breakdown-list');
+  if(factorList){
+    const rows=(score.factorBreakdown||[]).map(item=>`<div class="factor-breakdown-row"><span>${escapeHtml(item.label)}</span><strong>${item.earned.toFixed(1)} / ${item.maximum.toFixed(1)} pt</strong><small>${Math.round(item.score)} % · peso ${Math.round(item.weight*100)} %</small></div>`);
+    if(score.openWeatherContribution) rows.push(`<div class="factor-breakdown-row factor-breakdown-extra"><span>Nubosidad total · OpenWeather</span><strong>${score.openWeatherContribution.earned.toFixed(1)} / ${score.openWeatherContribution.maximum.toFixed(1)} pt</strong><small>${Math.round(score.openWeatherContribution.score)} % · influencia ${Math.round(score.openWeatherContribution.weight*100)} %</small></div>`);
+    if(score.factors?.lateNightPenalty>0) rows.push(`<div class="factor-breakdown-row factor-breakdown-penalty"><span>Penalización nocturna</span><strong>−${score.factors.lateNightPenalty} pt</strong><small>Lluvia o tormentas entre las 21:00 y las 23:00</small></div>`);
+    factorList.innerHTML=rows.join('')||'<p>Desglose no disponible.</p>';
+  }
   $('recommendation').textContent=score.score>=81?'Excelente oportunidad fotográfica.':score.score>=61?'Buenas condiciones: la ventana merece consideración.':score.score>=41?'Condiciones aceptables, con factores a vigilar.':'Condiciones poco favorables para este modo.';
   $('source-note').textContent=`Datos meteorológicos: Open-Meteo y OpenWeather. Índices fotográficos: cálculo propio. Fecha ${dateLabel(date)}.`;
   try { state.chartError=null; renderMeteogram(); }
@@ -492,7 +499,7 @@ async function selectOpportunityResult(item){
     locationId: item.location.id,
     date: state.date,
     mode: state.mode,
-    scoreData: { score: item.score, category: item.category, factors: item.factors, positives: item.positives, negatives: item.negatives }
+    scoreData: { score: item.score, category: item.category, factors: item.factors, factorBreakdown: item.factorBreakdown, openWeatherContribution: item.openWeatherContribution, positives: item.positives, negatives: item.negatives }
   };
   setLocation(item.location.latitude,item.location.longitude,{label:item.location.name});
   if(state.weather){

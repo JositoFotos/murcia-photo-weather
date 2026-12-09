@@ -55,7 +55,7 @@ function normalizeLocationForecast(raw, municipality) {
       humidity: numberOrNull(hourly.relative_humidity_2m?.[index]),
       rainProbability: numberOrNull(hourly.precipitation_probability?.[index]),
       precipitation: numberOrNull(hourly.precipitation?.[index]),
-      stormProbability: [95,96,99].includes(Number(hourly.weather_code?.[index])) ? 100 : null,
+      stormProbability: Number.isFinite(numberOrNull(hourly.weather_code?.[index])) ? ([95,96,99].includes(Number(hourly.weather_code[index])) ? 100 : 0) : null,
       sky: { value: cloud, description: weatherCodeDescription(hourly.weather_code?.[index]) },
       wind: {
         speed: numberOrNull(hourly.wind_speed_10m?.[index]),

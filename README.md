@@ -1,3 +1,15 @@
+## v41 — Índice fotográfico: nubosidad por capas, viento y desglose
+
+- El índice utiliza los valores horarios reales de Open-Meteo para nubosidad baja, media y alta, agregados como medias del día seleccionado y evaluados con objetivos diferenciados por modo fotográfico.
+- La puntuación diaria utiliza medias horarias de precipitación, probabilidad de lluvia y detección de tormenta, en lugar de dejar que el máximo de una única hora determine todo el factor. Se conservan máximos horarios independientes para avisar de episodios intensos o tormentas puntuales.
+- Los códigos meteorológicos de tormenta (95, 96 y 99) se distinguen de los códigos válidos sin tormenta. Se trata de una detección por código, no de una probabilidad continua.
+- El viento tiene una penalización suave en condiciones habituales y una curva progresiva para velocidades altas; el aviso de viento elevado se presenta de forma independiente, atendiendo a la velocidad máxima y a las rachas. Costa y Naturaleza tienen umbrales de aviso propios. Las rachas generan avisos, pero no reducen por sí solas el índice.
+- La visibilidad de OpenWeather se incorpora al resumen diario mediante la media de los datos disponibles.
+- Se añade un desglose desplegable con la puntuación y contribución ponderada de cada factor, la aportación de nubosidad total de OpenWeather y, cuando corresponda, la penalización nocturna. Los pesos de los seis modos no se modifican.
+- El botón del Mapa de Arrebol se unifica con el texto «Actualizar».
+
+Los criterios meteorológicos siguen siendo heurísticos y orientativos. El índice diario resume la jornada mediante medias horarias; los episodios extremos puntuales se muestran como avisos independientes para no convertir una sola hora desfavorable en la valoración de todo el día. La probabilidad de tormenta no es continua: Open-Meteo permite identificar códigos de tormenta, pero no proporciona aquí una probabilidad horaria equivalente. Los pesos se mantienen para poder analizarlos en versiones posteriores.
+
 ## v38 — Limpieza de código no utilizado
 
 - Se elimina `js/candilazo.js`, módulo heredado de la antigua tarjeta de predicción que ya no importaba ninguna página ni módulo. El mapa regional de arrebol (`arrebol.html`) conserva su implementación independiente.
